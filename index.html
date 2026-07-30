@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Basalam Product Analytics — Glassmorphism Report</title>
+<style>
+:root{
+  --bg:#f5f5f7;
+  --surface:rgba(255,255,255,.82);
+  --surface-solid:#ffffff;
+  --ink:#1d1d1f;
+  --muted:#6e6e73;
+  --line:#d2d2d7;
+  --line-soft:#e8e8ed;
+  --blue:#0071e3;
+  --blue-soft:#eaf3ff;
+  --orange:#ff8a00;
+  --orange-soft:#fff3e3;
+  --graphite:#2c2c2e;
+  --danger:#c9342f;
+  --success:#218739;
+  --shadow:0 12px 35px rgba(0,0,0,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+header{padding:72px 24px 54px;background:linear-gradient(180deg,#fbfbfd 0%,#f5f5f7 100%);border-bottom:1px solid var(--line-soft)}
+.wrap{max-width:1180px;margin:auto}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:700}
+.title{font-size:clamp(40px,7vw,72px);line-height:1.02;letter-spacing:-.045em;margin:10px 0 16px;font-weight:700}
+.subtitle{max-width:840px;color:var(--muted);font-size:20px;line-height:1.45;letter-spacing:-.01em}
+nav{position:sticky;top:0;z-index:20;background:rgba(245,245,247,.82);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid rgba(0,0,0,.08)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;max-width:1180px;margin:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 15px;border-radius:999px;font-weight:600;white-space:nowrap;cursor:pointer;font-size:14px;transition:.2s ease}
+.tab:hover{background:rgba(0,0,0,.045);color:var(--ink)}
+.tab.active{background:var(--ink);color:#fff}
+.tab:focus-visible{outline:3px solid rgba(0,113,227,.25);outline-offset:2px}
+main{max-width:1180px;margin:34px auto 72px;padding:0 20px}
+.page{display:none;animation:fade .25s ease}.page.active{display:block}
+@keyframes fade{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:24px}
+.page-head h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.035em;margin:0;font-weight:700}
+.page-head p{margin:7px 0 0;color:var(--muted);max-width:760px;font-size:17px}
+.badge{background:var(--orange-soft);color:#a54f00;border:1px solid #ffd29c;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.kpi,.visual,.decision{background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(0,0,0,.07);box-shadow:var(--shadow)}
+.kpi{border-radius:24px;padding:20px;min-height:132px}
+.kpi span{display:block;color:var(--muted);font-size:13px;font-weight:600}
+.kpi strong{font-size:30px;display:block;margin-top:6px;letter-spacing:-.035em}
+.kpi small{color:var(--muted)}
+.visual{border-radius:28px;padding:24px;margin:18px 0}
+.visual h3{margin:0 0 5px;font-size:21px;letter-spacing:-.02em}
+.caption{color:var(--muted);font-size:14px;margin-bottom:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.decision{border-radius:22px;padding:19px;box-shadow:none}
+.decision h3{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.decision p{margin:0;color:#3a3a3c}
+.obs{border-top:3px solid var(--blue)}
+.int{border-top:3px solid #8e8e93}
+.adv{border-top:3px solid var(--orange)}
+.next{border-top:3px solid var(--graphite)}
+.num{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:#f2f2f7;font-weight:700;color:var(--ink)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;overflow:hidden;border-radius:16px}
+th,td{padding:12px 11px;text-align:right;border-bottom:1px solid var(--line-soft);background:#fff}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);background:#f7f7f9;font-weight:600}
+tr:last-child td{border-bottom:0}.em{font-weight:700}.bad{color:var(--danger)}.good{color:var(--success)}
+.funnel{display:flex;gap:10px;align-items:flex-end;height:265px;padding-top:16px}
+.fcol{flex:1;text-align:center}.bar{border-radius:14px 14px 5px 5px;background:linear-gradient(180deg,#4ba3ff,#0071e3);min-height:8px;position:relative}.bar span{position:absolute;left:50%;transform:translateX(-50%);top:-29px;font-size:13px;font-weight:700}.fcol label{display:block;font-size:12px;color:var(--muted);margin-top:8px}.drop{color:var(--danger);font-size:12px;font-weight:700;margin-top:3px}
+.hbars{display:grid;gap:12px}.hrow{display:grid;grid-template-columns:150px 1fr 72px;gap:12px;align-items:center}.track{height:12px;border-radius:999px;background:#e5e5ea;overflow:hidden}.fill{height:100%;border-radius:999px;background:var(--blue)}.fill.badfill{background:var(--orange)}.fill.goodfill{background:var(--graphite)}
+.retention{display:grid;grid-template-columns:90px repeat(7,1fr);gap:6px}.cell{padding:11px 5px;text-align:center;border-radius:10px;background:#ececf1;font-size:12px}.head{background:var(--graphite);color:#fff;font-weight:700}.r1{background:#eaf3ff}.r2{background:#cfe5ff}.r3{background:#9dcbff}.r4{background:#55a6f5;color:#fff}.r5{background:#0071e3;color:#fff}.r0{background:#f0f0f2;color:#8e8e93}
+.alert{padding:16px 18px;border-radius:18px;background:var(--orange-soft);border:1px solid #ffd6a3;color:#7a3b00;margin:16px 0}.note{padding:16px 18px;border-radius:18px;background:#f7f7f9;border:1px solid var(--line-soft);color:#4b4b50;margin:16px 0}
+.footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px}
+@media(max-width:850px){.kpis,.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.retention{font-size:11px;grid-template-columns:70px repeat(7,65px);min-width:590px}.scroll{overflow-x:auto}.page-head{align-items:flex-start;flex-direction:column}.hrow{grid-template-columns:105px 1fr 58px}}
+@media(max-width:520px){header{padding:48px 20px 38px}.kpis,.grid4{grid-template-columns:1fr}.title{font-size:42px}.subtitle{font-size:17px}.funnel{height:230px}.visual{padding:17px;border-radius:22px}.kpi{min-height:auto}}
+@media print{nav{display:none}.page{display:block!important;break-after:page}.page:last-child{break-after:auto}header{padding:24px}.decision,.visual,.kpi{break-inside:avoid;box-shadow:none}}
+
+/* Glassmorphism refinement */
+body{
+  background:
+    radial-gradient(circle at 12% 8%, rgba(0,113,227,.13), transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(255,138,0,.14), transparent 26%),
+    radial-gradient(circle at 70% 78%, rgba(118,118,128,.12), transparent 34%),
+    linear-gradient(145deg,#eceef2 0%,#f7f7f9 48%,#e8ebf1 100%);
+  background-attachment:fixed;
+}
+header{
+  background:rgba(255,255,255,.34);
+  backdrop-filter:blur(28px) saturate(145%);
+  -webkit-backdrop-filter:blur(28px) saturate(145%);
+  border-bottom:1px solid rgba(255,255,255,.62);
+  box-shadow:0 14px 44px rgba(31,38,50,.08);
+}
+.title{
+  color:var(--orange);
+  text-shadow:0 1px 0 rgba(255,255,255,.75),0 10px 28px rgba(255,138,0,.16);
+}
+nav{
+  background:rgba(236,238,243,.46);
+  border-bottom:1px solid rgba(255,255,255,.66);
+  box-shadow:0 10px 28px rgba(31,38,50,.07);
+}
+.tabs{
+  gap:0;
+  padding:12px 20px;
+}
+.tab{
+  border:1px solid rgba(110,110,115,.28);
+  border-right-width:0;
+  border-radius:0;
+  background:rgba(255,255,255,.28);
+  backdrop-filter:blur(16px) saturate(145%);
+  -webkit-backdrop-filter:blur(16px) saturate(145%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+}
+.tab:first-child{border-radius:999px 0 0 999px}
+.tab:last-child{border-radius:0 999px 999px 0;border-right-width:1px}
+.tab:hover{background:rgba(255,255,255,.52)}
+.tab.active{
+  background:linear-gradient(135deg,rgba(0,113,227,.88),rgba(0,113,227,.68));
+  color:#fff;
+  border-color:rgba(0,113,227,.68);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 22px rgba(0,113,227,.18);
+}
+.kpi,.visual,.decision,.alert,.note{
+  background:linear-gradient(145deg,rgba(255,255,255,.56),rgba(255,255,255,.28));
+  border:1px solid rgba(255,255,255,.68);
+  backdrop-filter:blur(24px) saturate(155%);
+  -webkit-backdrop-filter:blur(24px) saturate(155%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 18px 45px rgba(31,38,50,.10);
+}
+.decision{box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 12px 30px rgba(31,38,50,.08)}
+.badge{
+  background:rgba(255,138,0,.14);
+  border:1px solid rgba(255,138,0,.33);
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+}
+th,td{
+  background:rgba(255,255,255,.40);
+  border-bottom:1px solid rgba(255,255,255,.62);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+th{background:rgba(247,247,249,.58)}
+.track{background:rgba(174,174,178,.30);box-shadow:inset 0 1px 2px rgba(31,38,50,.08)}
+.cell{
+  background:rgba(255,255,255,.34);
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+}
+.head{background:rgba(44,44,46,.78);color:#fff}
+.r1{background:rgba(234,243,255,.66)}.r2{background:rgba(207,229,255,.68)}.r3{background:rgba(157,203,255,.70)}.r4{background:rgba(85,166,245,.76);color:#fff}.r5{background:rgba(0,113,227,.82);color:#fff}.r0{background:rgba(240,240,242,.52);color:#8e8e93}
+.num{background:rgba(255,255,255,.52);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+@media(max-width:650px){
+  .tabs{gap:8px}
+  .tab,.tab:first-child,.tab:last-child{border:1px solid rgba(110,110,115,.28);border-radius:999px}
+}
+
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">90-Day Product Analytics</div><h1 class="title">Basalam Product Analytics</h1><div class="subtitle">A 90-day product analysis organized by topic. Each section follows the same working structure: observation, interpretation, advice, and the next question to investigate.</div></div></header>
+<nav aria-label="Report topics"><div class="tabs">
+<button class="tab active" data-target="executive">Executive Summary</button><button class="tab" data-target="basket">Basket Value</button><button class="tab" data-target="funnel">Purchase Funnel</button><button class="tab" data-target="retention">Retention</button><button class="tab" data-target="checkout">Checkout Test</button>
+</div></nav>
+<main>
+<section class="page active" id="executive"><div class="page-head"><div><h2>Executive Summary</h2><p>The largest opportunity appears before checkout, especially in the View Product → Add to Cart stage for Local Food.</p></div><span class="badge">CEO View</span></div>
+<div class="kpis"><div class="kpi"><span>Search sessions</span><strong>52,102</strong><small>90-day period</small></div><div class="kpi"><span>Purchase sessions</span><strong>3,059</strong><small>5.87% search-to-purchase</small></div><div class="kpi"><span>Median basket</span><strong>404,000</strong><small>Typical order KPI</small></div><div class="kpi"><span>Largest stage bottleneck</span><strong>21.47%</strong><small>View Product → Cart</small></div></div>
+<div class="visual"><h3>Decision hierarchy</h3><div class="caption">Prioritize by size of gap, confidence in evidence, and expected product impact.</div><div class="hbars"><div class="hrow"><span>Local Food PDP</span><div class="track"><div class="fill badfill" style="width:94%"></div></div><b>Highest</b></div><div class="hrow"><span>Web checkout</span><div class="track"><div class="fill" style="width:72%"></div></div><b>High</b></div><div class="hrow"><span>Influencer quality</span><div class="track"><div class="fill" style="width:58%"></div></div><b>Medium</b></div><div class="hrow"><span>Checkout rollout</span><div class="track"><div class="fill" style="width:42%"></div></div><b>Validate</b></div></div></div>
+<div class="grid4"><div class="decision obs"><h3><span class="num">1</span>Observation</h3><p>Product-view sessions convert to cart at only 21.47%. Local Food is the major outlier at 12.38%.</p></div><div class="decision int"><h3><span class="num">2</span>Interpretation</h3><p>Users are interested enough to view products, but something on the product page discourages them from adding items to the cart.</p></div><div class="decision adv"><h3><span class="num">3</span>Advice</h3><p>First improve Local Food product pages, then investigate the Web experience and review the quality of users acquired through influencers.</p></div><div class="decision next"><h3><span class="num">4</span>Next Question</h3><p>Which factor creates the largest drop in Local Food: price, shipping, product images, trust, or product availability?</p></div></div></section>
+<section class="page" id="basket"><div class="page-head"><div><h2>Basket Value Distribution</h2><p>The distribution is right-skewed, so the median is the clearest measure of a typical customer purchase.</p></div><span class="badge">Customer Economics</span></div>
+<div class="kpis"><div class="kpi"><span>Purchases</span><strong>3,059</strong></div><div class="kpi"><span>Mean basket</span><strong>501,583</strong></div><div class="kpi"><span>Median basket</span><strong>404,000</strong></div><div class="kpi"><span>90th percentile</span><strong>944,200</strong></div></div>
+<div class="visual"><h3>Distribution profile</h3><div class="caption">Most purchases are moderate in value, while a smaller number of high-value purchases pull the mean upward.</div><svg aria-label="Right-skewed basket value distribution with median before mean" role="img" viewbox="0 0 900 260" width="100%"><line stroke="#cbd5e1" x1="40" x2="860" y1="220" y2="220"></line><path d="M45 220 C80 215 80 120 125 62 C165 8 225 34 260 95 C315 188 405 196 500 207 C610 219 730 220 855 220" fill="#dbeafe" stroke="#2563eb" stroke-width="4"></path><line stroke="#059669" stroke-width="3" x1="245" x2="245" y1="25" y2="220"></line><text fill="#059669" font-weight="700" text-anchor="middle" x="245" y="18">Median 404k</text><line stroke="#d97706" stroke-width="3" x1="330" x2="330" y1="38" y2="220"></line><text fill="#d97706" font-weight="700" text-anchor="middle" x="330" y="31">Mean 502k</text><text fill="#637083" x="40" y="246">Lower basket value</text><text fill="#637083" x="730" y="246">High-value tail</text></svg></div>
+<div class="grid4"><div class="decision obs"><h3><span class="num">1</span>Observation</h3><p>The mean is approximately 98,000 above the median, and the P90 is 944,200.</p></div><div class="decision int"><h3><span class="num">2</span>Interpretation</h3><p>A relatively small number of large purchases raise the average, making the mean less representative of a typical basket.</p></div><div class="decision adv"><h3><span class="num">3</span>Advice</h3><p>Use the median for customer-facing “typical basket” decisions and the mean for revenue forecasting and financial planning.</p></div><div class="decision next"><h3><span class="num">4</span>Next Question</h3><p>What do top-decile customers buy, and are these orders a real premium segment, bulk purchases, or recording anomalies?</p></div></div></section>
+<section class="page" id="funnel"><div class="page-head"><div><h2>Session-Level Purchase Funnel</h2><p>The largest loss occurs between viewing a product and adding it to cart.</p></div><span class="badge">Growth Funnel</span></div>
+<div class="visual"><h3>Sessions by stage</h3><div class="caption">Conversion labels show movement from the previous stage.</div><div class="funnel"><div class="fcol"><div class="bar" style="height:220px"><span>52,102</span></div><label>Search</label></div><div class="fcol"><div class="bar" style="height:143px"><span>33,763</span></div><label>View Product</label><div class="drop">64.80%</div></div><div class="fcol"><div class="bar" style="height:31px"><span>7,250</span></div><label>Add to Cart</label><div class="drop">21.47%</div></div><div class="fcol"><div class="bar" style="height:19px"><span>4,219</span></div><label>Begin Checkout</label><div class="drop">58.19%</div></div><div class="fcol"><div class="bar" style="height:14px"><span>3,059</span></div><label>Purchase</label><div class="drop">72.51%</div></div></div></div>
+<div class="grid2"><div class="visual"><h3>View → Cart by category</h3><div class="hbars"><div class="hrow"><span>Local Food</span><div class="track"><div class="fill badfill" style="width:51%"></div></div><b class="bad">12.38%</b></div><div class="hrow"><span>Home Goods</span><div class="track"><div class="fill" style="width:95%"></div></div><b>22.91%</b></div><div class="hrow"><span>Handicrafts</span><div class="track"><div class="fill" style="width:98%"></div></div><b>23.76%</b></div><div class="hrow"><span>Jewelry</span><div class="track"><div class="fill" style="width:98%"></div></div><b>23.79%</b></div><div class="hrow"><span>Local Clothing</span><div class="track"><div class="fill goodfill" style="width:100%"></div></div><b class="good">24.21%</b></div></div></div><div class="visual"><h3>Device conversion</h3><table><thead><tr><th>Device</th><th>View → Cart</th><th>Checkout → Purchase</th></tr></thead><tbody><tr><td>Android</td><td>22.87%</td><td>75.81%</td></tr><tr><td>iOS</td><td>22.58%</td><td>79.49%</td></tr><tr><td>Web</td><td>16.68%</td><td class="bad em">54.67%</td></tr></tbody></table><div class="note">Web shows problems at both product consideration and checkout completion, with the larger gap at checkout completion.</div></div></div>
+<div class="grid4"><div class="decision obs"><h3><span class="num">1</span>Observation</h3><p>Only 21.47% of product-view sessions add an item to cart. Local Food converts at 12.38%, roughly half its peers.</p></div><div class="decision int"><h3><span class="num">2</span>Interpretation</h3><p>The abnormal behavior is concentrated in the View Product → Add to Cart stage rather than across the whole funnel.</p></div><div class="decision adv"><h3><span class="num">3</span>Advice</h3><p>Focus on better product photography, persuasive descriptions, clear shipping information, reviews, trust badges, and promotional offers.</p></div><div class="decision next"><h3><span class="num">4</span>Next Question</h3><p>In which products, sellers, traffic sources, and devices does the Local Food drop-off occur the most?</p></div></div></section>
+<section class="page" id="retention"><div class="page-head"><div><h2>Weekly Retention by Acquisition Channel</h2><p>Influencer-acquired users decline far more rapidly after Week 2 than Organic and SEO cohorts.</p></div><span class="badge">Acquisition Quality</span></div>
+<div class="visual"><h3>Weekly active retention</h3><div class="caption">Percent of eligible users active in each week since signup.</div><div class="scroll"><div class="retention"><div class="cell head">Channel</div><div class="cell head">W0</div><div class="cell head">W1</div><div class="cell head">W2</div><div class="cell head">W3</div><div class="cell head">W4</div><div class="cell head">W5</div><div class="cell head">W6</div><div class="cell head">Organic</div><div class="cell r3">66.8%</div><div class="cell r5">85.9%</div><div class="cell r4">73.2%</div><div class="cell r3">57.0%</div><div class="cell r2">40.8%</div><div class="cell r1">26.7%</div><div class="cell r1">16.8%</div><div class="cell head">SEO</div><div class="cell r3">64.8%</div><div class="cell r5">83.5%</div><div class="cell r4">68.5%</div><div class="cell r3">52.4%</div><div class="cell r2">36.4%</div><div class="cell r1">23.8%</div><div class="cell r1">13.1%</div><div class="cell head">Influencer</div><div class="cell r3">60.1%</div><div class="cell r4">74.0%</div><div class="cell r2">42.5%</div><div class="cell r1">15.0%</div><div class="cell r0">5.1%</div><div class="cell r0">1.2%</div><div class="cell r0">0.1%</div></div></div></div>
+<div class="alert"><b>Critical signal:</b> Influencer retention falls from 42.5% in Week 2 to 15.0% in Week 3 and reaches 0.1% by Week 6.</div>
+<div class="grid4"><div class="decision obs"><h3><span class="num">1</span>Observation</h3><p>Influencer users show the weakest long-term retention and a sharp decline beginning after Week 2.</p></div><div class="decision int"><h3><span class="num">2</span>Interpretation</h3><p>The campaign attracts users, but either the reached audience is not right or the promise is not fulfilled by the product experience.</p></div><div class="decision adv"><h3><span class="num">3</span>Advice</h3><p>Reduce the influencer budget until campaign quality improves, and judge the campaign by retained users rather than short-term traffic.</p></div><div class="decision next"><h3><span class="num">4</span>Next Question</h3><p>What did we promise in the influencer campaign, and how can we better align that promise with our product or service?</p></div></div></section>
+<section class="page" id="checkout"><div class="page-head"><div><h2>Old vs. New Checkout</h2><p>The aggregate result favors New, while every device-level comparison favors Old—a classic mix-effect warning.</p></div><span class="badge">Experiment Review</span></div>
+<div class="kpis"><div class="kpi"><span>Old conversion</span><strong>69.25%</strong><small>1,196 / 1,727</small></div><div class="kpi"><span>New conversion</span><strong>74.76%</strong><small>1,863 / 2,492</small></div><div class="kpi"><span>Aggregate change</span><strong class="good">+5.51 pp</strong></div><div class="kpi"><span>Relative improvement</span><strong>+7.96%</strong></div></div>
+<div class="visual"><h3>Conversion by device</h3><table><thead><tr><th>Device</th><th>Old begin checkout</th><th>Old purchases</th><th>Old conversion</th><th>New begin checkout</th><th>New purchases</th><th>New conversion</th><th>Difference</th></tr></thead><tbody><tr><td>Android</td><td>698</td><td>547</td><td>78.37%</td><td>1,671</td><td>1,249</td><td>74.75%</td><td class="bad em">−3.62 pp</td></tr><tr><td>iOS</td><td>299</td><td>249</td><td>83.28%</td><td>715</td><td>557</td><td>77.90%</td><td class="bad em">−5.38 pp</td></tr><tr><td>Web</td><td>730</td><td>400</td><td>54.79%</td><td>106</td><td>57</td><td>53.77%</td><td class="bad em">−1.01 pp</td></tr></tbody></table></div>
+<div class="alert"><b>Simpson’s paradox signal:</b> New looks better overall because the device mix changed substantially, not because it wins within each device.</div>
+<div class="grid4"><div class="decision obs"><h3><span class="num">1</span>Observation</h3><p>New is +5.51 percentage points overall, yet it performs worse on Android, iOS, and Web independently.</p></div><div class="decision int"><h3><span class="num">2</span>Interpretation</h3><p>The overall result favors the New checkout, while the device-level result favors the Old checkout. The device mix may be hiding the real effect.</p></div><div class="decision adv"><h3><span class="num">3</span>Advice</h3><p>Do not roll out the New checkout only because of the overall result. First verify assignment quality, statistical significance, and performance by device.</p></div><div class="decision next"><h3><span class="num">4</span>Next Question</h3><p>Were users randomly assigned, and does the New checkout still perform better after checking device, channel, city, and time separately?</p></div></div></section>
+
+<div class="footer">Basalam 90-Day Product Analytics Report · Glassmorphism interactive HTML5 edition</div>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('.tab')], pages=[...document.querySelectorAll('.page')];
+function openTab(id,updateHash=true){tabs.forEach(t=>{const active=t.dataset.target===id;t.classList.toggle('active',active);t.setAttribute('aria-selected',active)});pages.forEach(p=>p.classList.toggle('active',p.id===id));if(updateHash)history.replaceState(null,'','#'+id);window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'})}
+tabs.forEach(t=>t.addEventListener('click',()=>openTab(t.dataset.target)));
+const initial=location.hash.slice(1);if(document.getElementById(initial))openTab(initial,false);
+document.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const i=tabs.findIndex(t=>t.classList.contains('active'));const n=e.key==='ArrowRight'?(i+1)%tabs.length:(i-1+tabs.length)%tabs.length;tabs[n].focus();openTab(tabs[n].dataset.target)});
+</script>
+</body></html>
